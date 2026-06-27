@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact & Support | ModePro</title>
+
+
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:
+    linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+    url("fond-contact.jpg");
+    
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    color:white;
+    min-height:100vh;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(8px);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.menu a:hover,
+.menu .active{
+    color:#25D366;
+}
+
+/* ================= CONTENT ================= */
+
+.content{
+    padding:40px 20px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.section-title h1,
+.section-title h2{
+    margin-bottom:10px;
+}
+
+/* ================= CARDS ================= */
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.2);
+
+    padding:25px;
+    border-radius:15px;
+    width:300px;
+    text-align:center;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+.card h3{
+    margin-bottom:20px;
+}
+
+/* ================= BUTTON ================= */
+
+.btn{
+    background:#25D366;
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    background:#1ebc59;
+}
+
+/* ================= FORM ================= */
+
+input,
+textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+}
+
+textarea{
+    min-height:120px;
+    resize:none;
+}
+
+/* ================= INBOX ================= */
+
+.inbox-box{
+    max-width:700px;
+    margin:auto;
+}
+
+.message{
+    background:rgba(255,255,255,0.15);
+    padding:15px;
+    margin-bottom:12px;
+    border-left:4px solid #25D366;
+    border-radius:10px;
+    text-align:left;
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    padding:12px 18px;
+    border-radius:10px;
+    display:none;
+    z-index:9999;
+}
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    padding:25px;
+    background:rgba(0,0,0,.30);
+    backdrop-filter:blur(10px);
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.navbar{
+    display: flex;
+    flex-direction:row;
+    gap:15px;
+    align-items: center;
+}
+
+}
+.menu{
+    display: flex;
+    flex-direction: row;
+
+
+.hero h1{
+    font-size:36px;
+}
+
+.action-bar{
+    flex-direction:column;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+<div class="logo">✉️ Support Center</div>
+
+<nav class="menu">
+    <a href="index.html">Accueil</a>
+    <a href="produits.html">Produits</a>
+    <a href="ventes.html">Ventes</a>
+    <a href="clients.html">Clients</a>
+    <a href="contact.html" class="active">Contact</a>
+</nav>
+
+</header>
+
+<!-- ================= CONTENT ================= -->
+
+<main class="content">
+
+<section class="section-title">
+    <h1>📞 Centre de Support</h1>
+    <p>Contact rapide et messagerie client</p>
+</section>
+
+<!-- ================= ACTIONS ================= -->
+
+<section class="cards">
+
+<div class="card">
+    <h3>📧 Email</h3>
+    <p>lydiamamiarivola@gmail.com</p>
+    <br>
+    <button class="btn" onclick="sendEmail()">
+        Envoyer Email
+    </button>
+</div>
+
+<div class="card">
+    <h3>📞 Téléphone</h3>
+    <p>+261 38 97 925 56</p>
+    <br>
+    <button class="btn" onclick="callSupport()">
+        Appeler
+    </button>
+</div>
+
+<div class="card">
+    <h3>💬 WhatsApp</h3>
+    <p>Support instantané</p>
+    <br>
+    <button class="btn" onclick="openWhatsApp()">
+        WhatsApp
+    </button>
+</div>
+
+<div class="card">
+    <h3>📍 Localisation</h3>
+    <p>Fianarantsoa Madagascar</p>
+    <br>
+    <button class="btn" onclick="showLocation()">
+        Ouvrir Maps
+    </button>
+</div>
+
+</section>
+
+<!-- ================= FORM ================= -->
+
+<section class="section-title" style="margin-top:60px;">
+<h2>💬 Envoyer un message</h2>
+</section>
+
+<section class="cards">
+
+<div class="card" style="max-width:600px;width:100%;text-align:left;">
+
+<form 
+action="https://formsubmit.co/lydiamamiarivola@gmail.com" 
+method="POST"
+onsubmit="showToast('📨 Message envoyé !')"
+>
+
+<input 
+type="text"
+name="nom"
+placeholder="Nom"
+required
+>
+
+<input 
+type="email"
+name="email"
+placeholder="Email"
+required
+>
+
+<textarea
+name="message"
+placeholder="Votre message..."
+required
+></textarea>
+
+<!-- Désactive captcha -->
+<input type="hidden" name="_captcha" value="false">
+
+<!-- Sujet -->
+<input type="hidden" name="_subject" value="Nouveau message ModePro">
+
+<button type="submit" class="btn">
+Envoyer
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- ================= INBOX ================= -->
+
+<section class="section-title" style="margin-top:60px;">
+<h2>📨 Boîte de messages locale</h2>
+</section>
+
+<section class="cards">
+
+<div class="card inbox-box">
+<div id="inbox"></div>
+</div>
+
+</section>
+
+</main>
+
+<!-- ================= TOAST ================= -->
+
+<div class="toast" id="toast"></div>
+
+<!-- ================= SCRIPT ================= -->
+
+<script>
+
+// ================= DATA =================
+
+let messages = JSON.parse(localStorage.getItem("messages")) || [];
+
+renderInbox();
+
+// ================= FORM LOCAL =================
+
+document.querySelector("form").addEventListener("submit", function(){
+
+const nom = document.querySelector('input[name="nom"]').value;
+const email = document.querySelector('input[name="email"]').value;
+const message = document.querySelector('textarea[name="message"]').value;
+
+const newMsg = {
+id: Date.now(),
+nom,
+email,
+message,
+date: new Date().toLocaleString()
+};
+
+messages.unshift(newMsg);
+
+localStorage.setItem("messages", JSON.stringify(messages));
+
+renderInbox();
+
+});
+
+// ================= INBOX =================
+
+function renderInbox(){
+
+const inbox = document.getElementById("inbox");
+
+inbox.innerHTML = "";
+
+if(messages.length === 0){
+
+inbox.innerHTML = "Aucun message.";
+
+return;
+
+}
+
+messages.forEach(m=>{
+
+inbox.innerHTML += `
+<div class="message">
+
+<strong>${m.nom}</strong> (${m.email})<br>
+
+<small>${m.date}</small>
+
+<p>${m.message}</p>
+
+<br>
+
+<button 
+onclick="deleteMsg(${m.id})"
+style="
+background:red;
+color:white;
+border:none;
+padding:6px 10px;
+border-radius:5px;
+cursor:pointer;
+"
+>
+Supprimer
+</button>
+
+</div>
+`;
+
+});
+
+}
+
+// ================= DELETE =================
+
+function deleteMsg(id){
+
+messages = messages.filter(m=>m.id !== id);
+
+localStorage.setItem("messages", JSON.stringify(messages));
+
+renderInbox();
+
+}
+
+// ================= EMAIL =================
+
+function sendEmail(){
+
+window.open(
+"https://mail.google.com/mail/?view=cm&fs=1&to=lydiamamiarivola@gmail.com"
+);
+
+}
+
+// ================= CALL =================
+
+function callSupport(){
+
+window.location.href = "tel:+261389792556";
+
+}
+
+// ================= WHATSAPP =================
+
+function openWhatsApp(){
+
+window.open(
+"https://wa.me/261389792556"
+);
+
+}
+
+// ================= MAPS =================
+
+function showLocation(){
+
+window.open(
+"https://www.google.com/maps?q=Fianarantsoa+Madagascar"
+);
+
+}
+
+// ================= TOAST =================
+
+function showToast(text){
+
+const t = document.getElementById("toast");
+
+t.innerText = text;
+
+t.style.display = "block";
+
+setTimeout(()=>{
+
+t.style.display = "none";
+
+},3000);
+
+}
+
+</script>
+<footer class="footer">
+© 2026 lydiamamiarivola L1 DA2I
+</footer>
+
+</body>
+</html>

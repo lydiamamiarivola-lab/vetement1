@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ModePro | Dashboard E-commerce</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:url("background.jpg") center center/cover no-repeat;
+}
+
+.overlay{
+    min-height:100vh;
+    background:rgba(0,0,0,0.65);
+}
+
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    position:sticky;
+    top:0;
+}
+
+.logo{
+    color:white;
+    font-size:28px;
+    font-weight:800;
+}
+
+.menu{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.menu a:hover,
+.menu a.active{
+    color:#4f9cff;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    color:white;
+    padding:120px 20px 80px;
+    animation:fadeUp 1s ease;
+}
+
+.hero h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:750px;
+    margin:auto;
+    line-height:1.8;
+    color:#e4e4e4;
+}
+
+.buttons{
+    margin-top:35px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:15px 30px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:#4f46e5;
+    color:white;
+}
+
+.btn-primary:hover{
+    transform:translateY(-5px);
+}
+
+.btn-outline{
+    border:2px solid rgb(238, 212, 212);
+    color:white;
+}
+
+.btn-outline:hover{
+    background:white;
+    color:black;
+}
+
+/* STATS */
+
+.stats{
+    width:90%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    padding-bottom:50px;
+}
+
+.card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:30px;
+    color:white;
+    text-align:center;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    margin-bottom:15px;
+}
+
+.value{
+    font-size:32px;
+    font-weight:800;
+}
+
+/* RAPPORT */
+
+.report{
+    width:90%;
+    margin:auto;
+    margin-bottom:60px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:40px;
+    color:white;
+}
+
+.report h2{
+    margin-bottom:20px;
+}
+
+.report p{
+    line-height:1.8;
+}
+
+.quick-links{
+    margin-top:25px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.quick-links a{
+    text-decoration:none;
+    color:white;
+    background:#4f46e5;
+    padding:12px 22px;
+    border-radius:30px;
+    transition:.3s;
+}
+
+.quick-links a:hover{
+    background:#3b35c9;
+}
+
+@keyframes fadeUp{ 
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.hidden{
+    opacity:0;
+    transform:translateY(40px);
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+    transition:1s;
+}
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    padding:25px;
+    background:rgba(0,0,0,.30);
+    backdrop-filter:blur(10px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.navbar{
+    display: flex;
+    flex-direction:row;
+    gap:15px;
+    align-items: center;
+}
+}
+.menu{
+    display: flex;
+    flex-direction: row;
+
+
+.hero h1{
+    font-size:36px;
+}
+
+.action-bar{
+    flex-direction:column;
+}
+
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<header class="navbar">
+
+    <div class="logo">👕 ModePro</div>
+
+    <nav class="menu">
+        <a href="index.html" class="active">🏠 Accueil</a>
+        <a href="produits.html">📦 Produits</a>
+        <a href="ventes.html">💰 Ventes</a>
+        <a href="clients.html">👥 Clients</a>
+        <a href="contact.html">✉️ Contact</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>Bienvenue sur ModePro</h1>
+
+    <p>
+        Gérez votre boutique de vêtements de manière professionnelle :
+        produits, ventes, clients et support client dans une seule plateforme moderne.
+    </p>
+
+    <div class="buttons">
+
+        <a href="produits.html" class="btn btn-primary">
+            📦 Voir Produits
+        </a>
+
+        <a href="ventes.html" class="btn btn-outline">
+            💰 Voir Ventes
+        </a>
+
+        <a href="clients.html" class="btn btn-outline">
+            👥 Clients
+        </a>
+
+    </div>
+
+</section>
+
+<section class="stats hidden">
+
+    <div class="card">
+        <h3>💰 Ventes du jour</h3>
+        <div class="value">450 000 Ar</div>
+    </div>
+
+    <div class="card">
+        <h3>📦 Produits en stock</h3>
+        <div class="value">124</div>
+    </div>
+
+    <div class="card">
+        <h3>👥 Nouveaux clients</h3>
+        <div class="value">12</div>
+    </div>
+
+</section>
+
+<section class="report hidden">
+
+    <h2>📊 Rapport de performance</h2>
+
+    <p>
+        Votre activité progresse régulièrement.
+        Les ventes sont stables et la clientèle augmente.
+        Continuez à enrichir votre catalogue de vêtements pour améliorer vos résultats.
+    </p>
+
+    <div class="quick-links">
+        <a href="ventes.html">📈 Statistiques</a>
+        <a href="produits.html">➕ Ajouter produit</a>
+        <a href="clients.html">👥 Clients</a>
+        <a href="contact.html">✉️ Support</a>
+    </div>
+
+</section>
+
+</div>
+
+<script>
+
+const elements = document.querySelectorAll('.hidden');
+
+window.addEventListener('scroll', () => {
+
+    elements.forEach(el => {
+
+        const top = el.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 100){
+            el.classList.add('show');
+        }
+
+    });
+
+});
+
+window.dispatchEvent(new Event('scroll'));
+
+</script>
+<footer class="footer">
+<p>© 2026 ModePro | Tous droits résérvés</p>
+<p>
+    Fianarantsoa | Madagascar
+    +261 38 97 925 56
+    Contactlydiamamiarivola@gmail.com
+</p>
+<p>
+    Merci de votre visite
+</p>
+</footer>
+
+</body>
+</html>

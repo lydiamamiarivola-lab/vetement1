@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Analyse des Ventes | ModePro Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#222;
+    overflow-x:hidden;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes zoomIn{
+
+    from{
+        opacity:0;
+        transform:scale(0.9);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+
+    width:100%;
+
+    background:#111827;
+
+    padding:18px 50px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+    animation:fadeUp 1s ease;
+}
+
+.logo{
+
+    color:white;
+
+    font-size:24px;
+
+    font-weight:800;
+}
+
+.menu{
+
+    display:flex;
+
+    gap:25px;
+
+    align-items:center;
+}
+
+.menu a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:500;
+
+    transition:0.3s;
+
+    position:relative;
+}
+
+.menu a::after{
+
+    content:'';
+
+    position:absolute;
+
+    left:0;
+    bottom:-5px;
+
+    width:0%;
+    height:2px;
+
+    background:#60a5fa;
+
+    transition:0.3s;
+}
+
+.menu a:hover::after{
+    width:100%;
+}
+
+.menu a:hover{
+    color:#60a5fa;
+}
+
+.menu a.active{
+    color:#60a5fa;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+
+    background:
+    linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url("fond-vente.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    color:white;
+
+    text-align:center;
+
+    padding:90px 20px;
+
+    animation:fadeUp 1s ease;
+}
+
+.hero h1{
+
+    font-size:50px;
+
+    margin-bottom:15px;
+
+    animation:zoomIn 1s ease;
+}
+
+.hero p{
+
+    font-size:18px;
+
+    opacity:0.9;
+}
+
+/* ================= STATS ================= */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+
+    padding:40px;
+}
+
+.card{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+    transition:0.4s;
+
+    animation:fadeUp 1s ease;
+}
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 15px 30px rgba(37,99,235,0.2);
+}
+
+.card h3{
+
+    color:#666;
+
+    margin-bottom:15px;
+}
+
+.value{
+
+    font-size:35px;
+
+    font-weight:800;
+
+    color:#2563eb;
+}
+
+.badge{
+
+    display:inline-block;
+
+    margin-top:15px;
+
+    background:#e0edff;
+
+    color:#2563eb;
+
+    padding:8px 14px;
+
+    border-radius:20px;
+
+    font-size:14px;
+
+    font-weight:600;
+}
+
+/* ================= TABLE SECTION ================= */
+
+.table-box{
+
+    padding:0 40px 60px;
+}
+
+.table-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+    margin-bottom:25px;
+}
+
+.table-header h2{
+
+    font-size:30px;
+
+    color:#111827;
+}
+
+.btn{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:15px 25px;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    transition:0.4s;
+}
+
+.btn:hover{
+
+    background:#1e40af;
+
+    transform:translateY(-4px);
+
+    box-shadow:0 10px 20px rgba(37,99,235,0.3);
+}
+
+/* ================= TABLE ================= */
+
+#table-ventes{
+
+    display:none;
+}
+
+#table-ventes.show{
+
+    display:block;
+
+    animation:fadeUp 0.8s ease;
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:white;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+thead{
+
+    background:#2563eb;
+
+    color:white;
+}
+
+th,td{
+
+    padding:20px;
+
+    text-align:left;
+}
+
+tbody tr{
+
+    border-bottom:1px solid #eee;
+
+    transition:0.3s;
+}
+
+tbody tr:hover{
+
+    background:#f8fbff;
+
+    transform:scale(1.01);
+}
+
+.status-ok{
+
+    background:#dcfce7;
+
+    color:green;
+
+    padding:7px 14px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:700;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.navbar{
+    display: flex;
+    flex-direction:column;
+    gap:15px;
+    align-items: center;
+}
+}
+.menu{
+    display: flex;
+    flex-direction: row;
+
+
+.hero h1{
+    font-size:36px;
+}
+
+.action-bar{
+    flex-direction:column;
+}
+
+}
+
+.hero h1{
+
+    font-size:35px;
+}
+
+.table-header{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+}
+
+table{
+
+    font-size:14px;
+}
+
+th,td{
+
+    padding:14px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+<div class="logo">
+
+📊 ModePro
+
+</div>
+
+<nav class="menu">
+
+<a href="index.html">🏠 Accueil</a>
+
+<a href="produits.html">📦 Produits</a>
+
+<a href="ventes.html" class="active">🛒 Ventes</a>
+
+<a href="clients.html">👥 Clients</a>
+
+<a href="contact.html">✉️ Contact</a>
+
+</nav>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<h1>📊 Analyse des Ventes</h1>
+
+<p>
+Suivez vos performances commerciales en temps réel.
+</p>
+
+</section>
+
+<!-- ================= STATS ================= -->
+
+<section class="stats">
+
+<div class="card">
+
+<h3>💰 Revenus Mensuels</h3>
+
+<p class="value">4 500 000 Ar</p>
+
+<span class="badge">
+📈 +18% ce mois
+</span>
+
+</div>
+
+<div class="card">
+
+<h3>📦 Articles Vendus</h3>
+
+<p class="value">285</p>
+
+<span class="badge">
+🎯 Objectif atteint
+</span>
+
+</div>
+
+<div class="card">
+
+<h3>⭐ Top Performance</h3>
+
+<p class="value" style="font-size:26px;">
+T-shirt Bio
+</p>
+
+<span class="badge">
+🔥 Best-seller
+</span>
+
+</div>
+
+</section>
+
+<!-- ================= TABLE SECTION ================= -->
+
+<section class="table-box">
+
+<div class="table-header">
+
+<h2>
+🧾 Historique des Transactions
+</h2>
+
+<button class="btn" onclick="showTable()">
+
+📥 Analyser l'historique
+
+</button>
+
+</div>
+
+<!-- TABLE CACHE -->
+
+<div id="table-ventes">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Client</th>
+
+<th>Article</th>
+
+<th>Montant</th>
+
+<th>Statut</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>Lydia</td>
+
+<td>T-shirt Premium</td>
+
+<td>10 000 Ar</td>
+
+<td>
+
+<span class="status-ok">
+✔ Validé
+</span>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Kevin</td>
+
+<td>Jeans Denim Bleu</td>
+
+<td>80 000 Ar</td>
+
+<td>
+
+<span class="status-ok">
+✔ Validé
+</span>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Sarah</td>
+
+<td>Robe Élégante</td>
+
+<td>120 000 Ar</td>
+
+<td>
+
+<span class="status-ok">
+✔ Validé
+</span>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- ================= SCRIPT ================= -->
+
+<script>
+
+function showTable(){
+
+    let table = document.getElementById("table-ventes");
+
+    table.classList.toggle("show");
+
+    if(table.classList.contains("show")){
+
+        table.scrollIntoView({
+            behavior:"smooth"
+        });
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

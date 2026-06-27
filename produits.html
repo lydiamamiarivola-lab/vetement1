@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Catalogue Premium | ModePro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:url("fond-produit.jpg") center center/cover no-repeat fixed;
+}
+
+.overlay{
+    min-height:100vh;
+    background:rgba(0,0,0,.70);
+}
+
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+}
+
+.logo{
+    color:white;
+    font-size:28px;
+    font-weight:800;
+}
+
+.menu{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.menu a:hover,
+.menu a.active{
+    color:#4f9cff;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    color:white;
+    padding:90px 20px;
+    animation:fadeDown 1s;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    color:#ddd;
+    font-size:18px;
+    margin-bottom:25px;
+}
+
+.btn{
+    padding:14px 28px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+    margin:5px;
+}
+
+.btn-primary{
+    background:#4f46e5;
+    color:white;
+}
+
+.btn-primary:hover{
+    transform:translateY(-5px);
+}
+
+.btn-outline{
+    background:transparent;
+    color:white;
+    border:2px solid white;
+}
+
+.btn-outline:hover{
+    background:white;
+    color:black;
+}
+
+/* CATALOGUE */
+
+#catalogue-section{
+    width:90%;
+    margin:auto;
+    padding-bottom:70px;
+}
+
+.hidden{
+    display:none;
+}
+
+.section-title{
+    text-align:center;
+    color:white;
+    margin-bottom:40px;
+    font-size:35px;
+}
+
+.catalogue-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.product-card{
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    overflow:hidden;
+    color:white;
+    text-align:center;
+    transition:.4s;
+    animation:fadeUp .8s ease;
+}
+
+.product-card:hover{
+    transform:translateY(-10px);
+}
+
+.product-card img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+}
+
+.product-card h3{
+    margin-top:15px;
+}
+
+.product-card p{
+    color:#ddd;
+    margin:10px;
+}
+
+.price{
+    display:block;
+    color:#ffd700;
+    font-size:28px;
+    font-weight:800;
+    margin:15px 0;
+}
+
+.commander-btn{
+    margin-bottom:20px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeDown{
+    from{
+        opacity:0;
+        transform:translateY(-50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.navbar{
+    display: flex;
+    flex-direction:row;
+    gap:15px;
+    align-items: center;
+}
+}
+.menu{
+    display: flex;
+    flex-direction: row;
+
+
+.hero h1{
+    font-size:36px;
+}
+
+.action-bar{
+    flex-direction:column;
+}
+
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<header class="navbar">
+
+    <div class="logo">👕 ModePro</div>
+
+    <nav class="menu">
+        <a href="index.html">🏠 Accueil</a>
+        <a href="produits.html" class="active">📦 Produits</a>
+        <a href="ventes.html">💰 Ventes</a>
+        <a href="clients.html">👥 Clients</a>
+        <a href="contact.html">✉️ Contact</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>📦 Gestion du Catalogue</h1>
+
+    <p>
+        Analysez vos produits et gérez facilement votre boutique en ligne.
+    </p>
+
+    <button id="btn-analyse" class="btn btn-primary">
+        🔍 Analyser le catalogue
+    </button>
+
+    <button id="btn-reset" class="btn btn-outline">
+        ↩ Réinitialiser
+    </button>
+
+</section>
+
+<section id="catalogue-section" class="hidden">
+
+    <h2 class="section-title">
+        ✨ Catalogue Produits
+    </h2>
+
+    <div class="catalogue-grid">
+
+        <div class="product-card">
+
+            <img src="tee_shirt.jpg" alt="T-shirt">
+
+            <h3>👕 T-shirt Premium</h3>
+
+            <p>Collection été moderne et confortable.</p>
+
+            <span class="price">45 000 Ar</span>
+
+            <button class="btn btn-primary commander-btn">
+                Commander
+            </button>
+
+        </div>
+
+        <div class="product-card">
+
+            <img src="robe.jpg" alt="Robe">
+
+            <h3>👗 Robe Élégante</h3>
+
+            <p>Style chic pour soirées et événements.</p>
+
+            <span class="price">180 000 Ar</span>
+
+            <button class="btn btn-primary commander-btn">
+                Commander
+            </button>
+
+        </div>
+
+        <div class="product-card">
+
+            <img src="jeans.jpg" alt="Jeans">
+
+            <h3>👖 Jeans Signature</h3>
+
+            <p>Coupe moderne et tissu premium.</p>
+
+            <span class="price">120 000 Ar</span>
+
+            <button class="btn btn-primary commander-btn">
+                Commander
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+<script>
+
+const btnAnalyse =
+document.getElementById("btn-analyse");
+
+const btnReset =
+document.getElementById("btn-reset");
+
+const catalogue =
+document.getElementById("catalogue-section");
+
+btnAnalyse.addEventListener("click",()=>{
+
+    catalogue.classList.remove("hidden");
+
+    catalogue.scrollIntoView({
+        behavior:"smooth"
+    });
+
+});
+
+btnReset.addEventListener("click",()=>{
+
+    catalogue.classList.add("hidden");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+});
+
+const commanderBtns =
+document.querySelectorAll(".commander-btn");
+
+commanderBtns.forEach(btn=>{
+
+    btn.addEventListener("click",(e)=>{
+
+        const card =
+        e.target.closest(".product-card");
+
+        const produit =
+        card.querySelector("h3").innerText;
+
+        const prix =
+        card.querySelector(".price").innerText;
+
+        alert(
+            "🛒 Commande confirmée !\n\n" +
+            "Produit : " + produit +
+            "\nPrix : " + prix
+        );
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
